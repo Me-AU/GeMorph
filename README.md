@@ -16,6 +16,10 @@ flowchart LR
 
 The diagram shows the research workflow at a high level. The geometry work included preparing aligned meshes, building a reference shape, and inspecting where a reconstruction differs from its reference.
 
+## Research workstreams
+
+Explore the team’s questions around [compact 3D shape representation](RESEARCH.md#autoencoder-and-reconstruction), [ancestry research context](RESEARCH.md#ancestry-research), and [trait and pigmentation research](RESEARCH.md#trait-and-pigmentation-research). The overview explains how each question fits into the project and gives credit for the work.
+
 ## From research to a product workflow
 
 A related application prototype explored how someone would submit an intake request, check progress, and retrieve a report. The app and API case illustrates that workflow with a fictional request. [Intake-to-report case](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/prototype-to-report.md)
