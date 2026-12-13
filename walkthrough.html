@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>GeMorph · One request, three views</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102630;color:#112f39;font-family:"Segoe UI",system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:32px 34px}
+header,footer,.rail,.split,.brand,.id,.label,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1,h2,p{margin:0}header{color:white;margin-bottom:24px}h1{font-weight:600;font-size:clamp(25px,3vw,34px);letter-spacing:-1px}
+.tag,.eyebrow{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.tag{color:#a4e0ca}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+section{background:#f7f9f7;box-shadow:0 6px 16px #0001;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.rail{padding:19px 21px;border-bottom:1px solid #dde5e1}.brand{font-weight:700;font-size:18px;letter-spacing:-.4px;gap:8px}
+.num{font:600 14px Consolas,monospace;color:#5a6c70}svg{display:block}
+.content{display:flex;flex-direction:column;flex:1;padding:23px;gap:17px}
+h2{font-size:25px;font-weight:650;letter-spacing:-.7px;margin-top:3px}
+p{line-height:1.5;color:#415b60;font-size:16px}
+.eyebrow{color:#036359}.id{font-size:14px;color:#4c6267}.id b{font:600 16px Consolas,monospace;color:#143940}
+.panel{border:1px solid #d9e2df;border-radius:13px;background:white;padding:15px;min-height:148px}
+.file{background:#e1f0eb;border:1px dashed #81aa9e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.file strong{font-size:17px}.file small,.panel small{color:#4a6869;font-size:14px}
+button,.label{border:0;border-radius:10px;font:600 16px "Segoe UI",system-ui,sans-serif;min-height:45px;padding:10px 17px;text-align:left}
+button{cursor:pointer}button:focus-visible{outline:3px solid #fcac49;outline-offset:3px}
+.label{margin-top:auto;color:white;background:#096254}.label:hover{background:#06463f}
+#play{background:none;padding:0;color:#a4e0ca;min-height:20px;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+ol{padding:0;list-style:none;display:grid;gap:11px;margin:0}
+li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+li::before{content:"";box-sizing:border-box;width:15px;height:15px;border:2px solid #adc2be;border-radius:50%}
+li.done::before{background:#177468;border-color:#177468}li.current::before{border:4px solid #b15c25}
+li small{margin-left:auto;font-weight:400}.next{color:#64787a}
+.split{font-size:15px}.split b{font-size:18px;font-weight:650}.split+.split{margin-top:7px}
+.bar{height:54px;margin-bottom:10px;background:linear-gradient(0deg,#eff6f3,#f9fbfa);border-radius:5px}
+.foot{color:#bed3d4;font-size:15px;margin-top:22px}
+footer{margin-top:24px;align-items:flex-start;color:white;padding:15px;background:#183b45;border-radius:12px}
+footer p{color:#e6f7f1;margin-top:5px}footer button{color:#143638;background:#a7dfcf;white-space:nowrap}
+.focus section{opacity:.6}.focus section.active,.focus section:focus-within{opacity:1}
+[hidden]{display:none!important}
+@media(max-width:970px){.grid{grid-template-columns:1fr}.rail{padding:12px 20px}.content{padding:18px;gap:11px}
+main{max-width:515px;padding:20px 12px}header,.foot,footer{align-items:flex-start;flex-direction:column}.focus section{display:none}.focus section.active{display:flex}}
+@media print{footer{display:none}section{break-inside:avoid}}
+</style>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="mark" viewBox="0 0 28 28"><path d="M14 1 27 8v12l-13 7L1 20V8Z" fill="#096254"/><path d="M14 2v24M2 8l24 12M2 20 26 8M14 2 2 20h24ZM2 8h24L14 26Z" fill="none" stroke="#aff0cf" stroke-width="1.1"/></symbol>
+</svg>
+<main>
+<header><h1>One request, three views</h1><span class="tag">Recreated interface · Fictional data</span></header>
+<div class="grid">
+<section aria-labelledby="one">
+<div class="rail"><div class="brand"><svg width="24" height="24" aria-hidden="true"><use href="#mark"/></svg>GeMorph</div><span class="num">01 / 03</span></div>
+<div class="content">
+<div><div class="eyebrow">Received</div><h2 id="one">Request accepted</h2></div>
+<div class="id">Request ID <b>DEMO-104</b></div>
+<div class="panel file">
+<svg width="42" height="48" viewBox="0 0 42 48" aria-hidden="true"><path d="M5 2H26L37 13V46H5Z" fill="#fff" stroke="#217369" stroke-width="2"/><path d="M26 2V13H37M12 22H30M12 29H30M12 36H23" fill="none" stroke="#217369" stroke-width="2"/></svg>
+<strong>sample-grid.obj</strong><small>9 vertices · Synthetic input</small>
+</div>
+<p>Your request is saved. Use its ID to check progress later.</p>
+<button class="label" data-step="1">Check status <span aria-hidden="true">→</span></button>
+</div></section>
+<section aria-labelledby="two">
+<div class="rail"><div class="brand"><svg width="24" height="24" aria-hidden="true"><use href="#mark"/></svg>GeMorph</div><span class="num">02 / 03</span></div>
+<div class="content">
+<div><div class="eyebrow">Processing</div><h2 id="two">Preparing your report</h2></div>
+<div class="id">Request ID <b>DEMO-104</b></div>
+<div class="panel" style="display:grid;align-items:center">
+<ol><li class="done">Received <small>10:02</small></li><li class="current">Processing <small>10:03</small></li><li class="next">Complete <small>Pending</small></li></ol>
+</div>
+<p>The report is still being prepared. No need to submit again.</p>
+<button class="label" data-step="2">Check again <span aria-hidden="true">→</span></button>
+</div></section>
+<section aria-labelledby="three">
+<div class="rail"><div class="brand"><svg width="24" height="24" aria-hidden="true"><use href="#mark"/></svg>GeMorph</div><span class="num">03 / 03</span></div>
+<div class="content">
+<div><div class="eyebrow">Complete</div><h2 id="three">Mesh comparison</h2></div>
+<div class="id">Request ID <b>DEMO-104</b></div>
+<div class="panel">
+<svg class="bar" width="100%" viewBox="0 0 228 54" role="img" aria-label="Of nine vertices, only 5 and 6 have a nonzero shift. Vertex 5 moves twice as far as vertex 6."><path d="M9 40H219" stroke="#8db4ac"/><path d="M103 40V6h16v34Z" fill="#ac5520"/><path d="M127 40V23h16v17Z" fill="#107368"/><g font-family="Consolas,monospace" text-anchor="middle" fill="#284e4f" font-size="12"><text x="111" y="52">5</text><text x="135" y="52">6</text></g></svg>
+<div class="split">Mean shift <b>0.0333</b></div>
+<div class="split">Peak at vertex 5 <b>0.20</b></div>
+</div>
+<p>Report R-104 is available. Two of nine vertices moved.</p>
+<button class="label" data-step="3">View report <span aria-hidden="true">→</span></button>
+</div></section>
+</div>
+<div class="foot"><span>Simulated processing · Synthetic mesh units</span><button id="play">Start walkthrough</button></div>
+<footer hidden id="trace"><div aria-live="polite"><strong id="title"></strong><p id="detail"></p></div><button id="reset">Show all</button></footer>
+</main>
+<script>
+const steps=[
+  ['1 · Received','The app stores DEMO-104. The status view can load without a report.'],
+  ['2 · Processing','A status check finds DEMO-104. The report action stays unavailable while processing continues.'],
+  ['3 · Complete','The next check returns complete. Use the same ID to fetch report R-104.'],
+  ['R-104 · DEMO-104','The shifts at vertices 5 and 6 are 0.20 and 0.10. Seven zero shifts bring the mean down to 0.0333. This fixture is independent of the research model.']
+];
+const cards=Array.from(document.querySelectorAll('section'));
+const trace=document.getElementById('trace');
+function view(n){
+  trace.hidden=n<0;
+  document.body.classList.toggle('focus',n>=0);
+  cards.forEach((card,i)=>card.classList.toggle('active',i===Math.min(n,2)));
+  if(n<0){cards[0].querySelector('button').focus();return;}
+  document.getElementById('title').textContent=steps[n][0];
+  document.getElementById('detail').textContent=steps[n][1];
+  (n<3?cards[n].querySelector('button'):document.getElementById('reset')).focus();
+}
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>view(+b.dataset.step)));
+document.getElementById('play').onclick=()=>view(0);
+document.getElementById('reset').onclick=()=>view(-1);
+</script>
+</html>

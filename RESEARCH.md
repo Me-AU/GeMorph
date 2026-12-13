@@ -1,35 +1,29 @@
 # GeMorph research workstreams
 
-[Project overview](README.md) · [NUST research record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic)
+[Project overview](README.md) · [NUST project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic)
 
-GeMorph began as a three-person NUST SEECS research project exploring 3D facial modeling. The team investigated three complementary questions about shape representation, research context, and visible traits. Each workstream had a different role and called for its own evaluation.
-
-```mermaid
-flowchart TD
-    R["GeMorph research questions"]
-    R --> A["Autoencoder · compact shape representation"]
-    R --> B["Ancestry research · context and uncertainty"]
-    R --> C["Trait research · separate appearance questions"]
-```
+One question shaped how we reviewed the prototype. When a result looks wrong, how can we tell whether the difference comes from geometry, surface appearance or a separate model assumption? Our team examined these questions separately.
 
 ## Autoencoder and reconstruction
 
-A 3D mesh records a surface as many connected points. The autoencoder work asked how much shape information a compact representation could retain. At a high level, a shape is represented in a smaller form, reconstructed, and then compared with a reference to see where the geometry differs.
+An autoencoder compresses a shape into a smaller representation and reconstructs it. We wanted to understand how much local detail survived that round trip. I worked on preparing reference geometry and evaluating mesh differences as part of the team's model work.
 
-This was collaborative model work. My contributions include preparing reference geometry and working on geometry evaluation. The public mesh-fit example uses independent synthetic surfaces to show why a localized error can matter even when the average is small. [Mesh Fit Diagnostics](https://github.com/Me-AU/mesh-fit-diagnostics) · [Reference mesh demo](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/mesh-reference-geometry.md)
+[![A synthetic surface with a localized bump. The heatmap locates the largest deviation at a small patch of vertices.](https://raw.githubusercontent.com/Me-AU/mesh-fit-diagnostics/main/assets/mesh-fit-preview.png)](https://github.com/Me-AU/mesh-fit-diagnostics)
+
+*In this independent example, one small region moves by 0.22 units at its peak. Across the full 1,089-point grid the mean is only 0.013. The displacement is deliberately introduced so the expected answer is known.*
+
+[Reproduce the figure](https://github.com/Me-AU/mesh-fit-diagnostics#reproduce-the-figure) · [Check the reference geometry](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/mesh-reference-geometry.md)
 
 ## Ancestry research
 
-This workstream explored how ancestry-related information could be studied as research context. One design concern was how to represent uncertainty and keep population-level context distinct from conclusions about any individual. That distinction matters when interpreting exploratory outputs.
-
-I contributed to integrating and maintaining existing research components within the team’s workflow. Model credit belongs to the original research teams. The public overview documents the question and scope of the work.
+The team explored ancestry as population-level research context. I helped integrate and maintain existing research components. Their original research teams developed the underlying methods. Population-level information carries uncertainty and cannot establish an individual's appearance.
 
 ## Trait and pigmentation research
 
-The team explored whether individual aspects of visible appearance could be studied as separate prediction tasks. This separated the questions about appearance from reconstruction of 3D shape. Each prediction task would need its own evaluation before drawing conclusions about reliability.
+I contributed to the team's analysis and modeling notebooks for separate appearance-related questions. An error in surface color and an error in the position of a vertex call for different checks.
 
-I contributed analysis and modeling notebooks for the trait workstream. The public geometry samples illustrate a separate part of the project. [Geometry surface preparation](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/geometry-surface-preparation.md)
+The [UV example](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/geometry-surface-preparation.md) keeps the mesh fixed and samples a two-color material. It isolates the display step. Evaluating trait predictions would require separate data and validation.
 
 ## Team and project context
 
-GeMorph’s [institutional project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) credits the research team. The [project overview](README.md) connects these research questions to the related application prototype and its public engineering examples.
+The [NUST SEECS project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) credits the students and supervisors. The original research components, participant materials and model artifacts remain private. [See the separate product walkthrough](README.md#from-research-to-a-product-workflow)
