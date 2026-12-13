@@ -2,7 +2,9 @@
 
 **3D facial modeling · NUST SEECS · 2025 final-year project**
 
-Our three-person team explored how genomic information relates to 3D facial shape. I worked on two parts of the project that make results easier to inspect. I built tools to prepare and compare geometry, and I helped build the Flutter and FastAPI application that takes a request through to a report.
+I’m Syed Ahsan Ullah Tanweer, technical co-founder at GeMorph. My two teammates and I began at NUST with a research question. What could we learn about the relationship between genomic information and 3D facial shape?
+
+I co-designed the study, planned experiments and built the prototype with my team. I wanted to know where a reconstruction went wrong, even when the average error was small. I developed tools to compare surfaces point by point and carried that work into our Flutter and FastAPI application.
 
 [Run the mesh comparison](https://github.com/Me-AU/mesh-fit-diagnostics#run-it) · [Walk through the app](#from-research-to-a-product-workflow) · [NUST project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic)
 
@@ -30,11 +32,11 @@ sequenceDiagram
     API-->>App: Report R-104
 ```
 
-I worked on the report view, status polling and backend processing. I also made the app's HTTP client replaceable for tests and wrote tests for submission and report retrieval. [Read the application case](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/prototype-to-report.md)
+I implemented the report view and status polling and changed how the backend processed requests. I also made the app's HTTP client replaceable for tests and wrote tests for submission and report retrieval. [Read the application case](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/prototype-to-report.md)
 
 ## How the work fits together
 
-A 3D shape can look plausible even if its vertices are in the wrong order. Before comparing two surfaces, we needed a way to tell which points corresponded. I worked on reference shapes, surface materials and geometry evaluation.
+A 3D shape can look plausible even if its vertices are in the wrong order. Before comparing two surfaces, we needed a way to tell which points corresponded. I built tools for constructing reference shapes, assigning surface materials and measuring differences between aligned meshes.
 
 ## See the engineering
 
@@ -50,7 +52,7 @@ The team investigated [shape representation](RESEARCH.md#autoencoder-and-reconst
 
 ## My contribution
 
-I’m Syed Ahsan Ullah Tanweer, a technical co-founder at GeMorph. I worked with Navaira Rehman and Syeda Fatima Roshan Haneef on the [NUST student project](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic). Our work included research design, implementation and prototype evaluation.
+Navaira Rehman, Syeda Fatima Roshan Haneef and I built the [NUST student project](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic). We made research and engineering decisions together, from choosing experiments to evaluating the prototype.
 
 **Access.** This repository is a public project guide. All four linked research components are private. The walkthrough and linked geometry examples work without initializing any submodules.
 
