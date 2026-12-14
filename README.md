@@ -1,18 +1,24 @@
 # GeMorph
 
-**3D facial modeling from genomic data · NUST SEECS · 2025**
+**3D facial modeling from genomic data · NUST SEECS research prototype · 2025**
 
-My two teammates and I built GeMorph at NUST to study how genomic information relates to 3D facial shape and appearance. We needed a way to judge a reconstruction even when two surfaces looked almost identical.
+How much could genomic information tell us about the shape and appearance of a face? My two teammates and I took on that question for our [final-year project at NUST](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic). We wanted to build a textured 3D model and understand which parts of the result we could trust.
 
-As technical co-founder, I co-designed the study and experiments, worked on the models, and built tools to locate errors on a mesh. I also built the Flutter and FastAPI workflow that takes a research request through processing to a report the user can return to.
+I co-designed the experiments and worked on the models with the team. I built the tools we used to compare 3D surfaces and the Flutter and FastAPI workflow for retrieving reports. Our prototype took [first place in the industry category at SEECS Open House 2025](https://www.gemorph.com/).
 
-**[Explore the 3D error map](https://me-au.github.io/engineering-case-studies/geometry.html)** · **[Try the recreated app](https://me-au.github.io/engineering-case-studies/app.html)**
+**[Read the project story](https://me-au.github.io/engineering-case-studies/story-geomorph.html)** · **[Explore the 3D error map](https://me-au.github.io/engineering-case-studies/geometry.html)** · **[Try the recreated app](https://me-au.github.io/engineering-case-studies/app.html)**
 
-[University project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) · [Research and evaluation](RESEARCH.md) · [Run a mesh comparison](https://github.com/Me-AU/mesh-fit-diagnostics#run-it) · [Application walkthrough](#from-research-to-a-product-workflow)
+## My contribution
+
+**At NUST**, Navaira Rehman, Syeda Fatima Roshan Haneef and I shared the research design, implementation and evaluation. I wanted us to be able to spot local errors in a reconstruction. A whole patch of vertices can move while two renderings still look nearly identical.
+
+**As technical co-founder**, I now work on GeMorph’s investigative software. I co-designed how our software searches case records and built checks that let an investigator trace individual statements to their sources. If one explanation lacks support, the investigator can still see the facts the records establish. [Try a separate example with fictional records.](https://github.com/Me-AU/claim-evidence-tracer)
+
+The research continues alongside that work. In 2026 the Punjab Information Technology Board [selected GeMorph for its Accelerate Punjab incubation program](https://www.gemorph.com/).
 
 ## How the work fits together
 
-The research brought together two lines of work. We studied the information available in the inputs and, separately, how to represent and evaluate a surface. A plausible rendering alone could not answer either question.
+For the university prototype, we had to distinguish what the model could learn from what our software could display. Even a perfect reconstruction of a known surface would leave the original prediction question open.
 
 ~~~mermaid
 flowchart TD
@@ -24,30 +30,23 @@ flowchart TD
     E --> F[Application and report]
 ~~~
 
-*Research scope of the team prototype. The public demonstrations use synthetic geometry and simulated requests.*
-
-| Stage | What we worked on | Where I focused |
-|---|---|---|
-| Research design | Define the roles of genomic inputs, population context and physical traits. | Plan experiments with the team, integrate research tools and work through the modeling notebooks. |
-| Shape and appearance | Build a reference shape, study reconstruction and apply surface materials. | Prepare aligned meshes, compare corresponding points and build tools for assigning colors and textures. |
-| Evaluation | Find where a reconstructed shape departs from its reference. | Measure vertex displacements and look for large local errors hidden in a global average. |
-| Application | Take a request from submission through processing to a report. | Develop the Flutter and FastAPI workflow and test the client and backend. |
-
-A useful example came from evaluation. Two surfaces can look similar and still differ sharply in one region. I built a [public tool](https://github.com/Me-AU/mesh-fit-diagnostics) that makes this easy to check on a synthetic surface.
+I compared corresponding points on aligned meshes and mapped the distance each point moved. That gave us a way to find a problem region even when the average error was small.
 
 [![Reference mesh, perturbed surface and local displacement](https://raw.githubusercontent.com/Me-AU/mesh-fit-diagnostics/main/assets/mesh-fit-preview.png)](RESEARCH.md)
 
-*Mean displacement is 0.013 units across 1,089 vertices. The peak is 0.22. The example uses a known offset so you can check the measurement.*
+*Controlled example from [Mesh Fit Diagnostics](https://github.com/Me-AU/mesh-fit-diagnostics). I introduced a bump in a synthetic surface. The peak displacement is **0.22 units**, but the mean across 1,089 vertices is only **0.013**.*
+
+[Run a mesh comparison](https://github.com/Me-AU/mesh-fit-diagnostics#run-it) · [Research and evaluation](RESEARCH.md) · [Application walkthrough](#from-research-to-a-product-workflow)
 
 ## From research to a product workflow
 
-A request can be accepted before a report exists. We separated the status check from report retrieval so the user could return to the same request without submitting it twice.
+What if someone closes the app before a report is ready? I used the request ID on the receipt to let the user check progress and retrieve the report later. Submitting the same material again could start a second job.
 
 [![Recreated GeMorph screens follow DEMO-104 from receipt through processing to report R-104. The fictional report highlights vertex 5.](assets/app-walkthrough.png)](assets/app-walkthrough.png)
 
-*Recreated screens with simulated processing. The report uses an invented nine-point grid from [Mesh Fit Diagnostics](https://github.com/Me-AU/mesh-fit-diagnostics). It illustrates the interface independently of the research models.*
+*Recreated screens with simulated processing. The report uses a separate [nine-point grid](https://github.com/Me-AU/mesh-fit-diagnostics#run-it). Only two vertices move. Vertex 5 moves twice as far as vertex 6.*
 
-Download [the self-contained walkthrough](walkthrough.html) and open it locally. Select **Start walkthrough**, then **Check status** and **Check again**. When the report is ready, select **View report** to see why two large shifts can produce a small average.
+Download [the self-contained walkthrough](walkthrough.html) and open it locally. Select **Start walkthrough**, **Check status**, then **Check again**. Select **View report** and follow the same request ID into report R-104.
 
 ```mermaid
 sequenceDiagram
@@ -63,26 +62,20 @@ sequenceDiagram
     API-->>App: Report R-104
 ```
 
-I used a replaceable HTTP client to test the Flutter submission and report screens. On the FastAPI side, I changed the processing flow and wrote endpoint tests. If a request is still pending, the client can check again using its receipt instead of starting another job. [Read the application case](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/prototype-to-report.md)
+I made the HTTP client replaceable so Flutter tests could supply responses without a running service. On the FastAPI side I changed request processing and wrote tests for submission and retrieval. [Read the application case](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/prototype-to-report.md)
 
 ## See the engineering
 
-| Engineering question | Independent example |
+| Question | What to inspect |
 |---|---|
-| Which points can we average? | [Build a reference mesh](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/mesh-reference-geometry.md) and see why changing the order of a triangle's corners matters. |
-| Why did a color appear in the wrong place? | [Trace two UV coordinates](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/geometry-surface-preparation.md) through a two-color material while the geometry stays fixed. |
-| Where does a reconstruction differ? | [Compare two aligned meshes](https://github.com/Me-AU/mesh-fit-diagnostics) and inspect the per-vertex error map alongside the mean. |
+| Which points can we average? | [Build a reference mesh](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/mesh-reference-geometry.md) from two triangles. See what happens when one triangle’s corners change order. |
+| Why did a color appear in the wrong place? | [Trace two UV coordinates](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/geometry-surface-preparation.md) on a fixed surface. |
+| Where does a reconstruction differ? | [Compare two aligned meshes](https://github.com/Me-AU/mesh-fit-diagnostics) and inspect the individual distances behind the mean. |
 
 ## Research workstreams
 
-The team investigated [shape representation](RESEARCH.md#autoencoder-and-reconstruction), [ancestry as research context](RESEARCH.md#ancestry-research) and [trait-specific questions](RESEARCH.md#trait-and-pigmentation-research). Each has different evaluation requirements. The public geometry examples measure controlled changes to synthetic shapes. They cannot establish predictive accuracy for an individual.
+The [research notes](RESEARCH.md) cover [shape reconstruction](RESEARCH.md#autoencoder-and-reconstruction), [ancestry as population context](RESEARCH.md#ancestry-research) and [trait and pigmentation studies](RESEARCH.md#trait-and-pigmentation-research). The public examples illustrate engineering decisions with synthetic inputs. They cannot establish individual predictive accuracy.
 
-## My contribution
-
-The final-year project gave us a research prototype. Building a product around it meant deciding what a user should see when a result was still processing, which measurements belonged in the report and how to test the client independently of the research environment. I worked on those decisions alongside the modeling work.
-
-Navaira Rehman, Syeda Fatima Roshan Haneef and I built the [NUST student project](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic). We shared the experimental design, implementation and evaluation. I carried the geometry work through to the reporting workflow so we could inspect a result in the application.
-
-**Access.** This repository is a public project guide. All four linked research components are private. The walkthrough and linked geometry examples work without initializing any submodules.
+This repository is a public guide. All four research components remain private. You can use the walkthrough and geometry examples without initializing the submodules.
 
 [My portfolio](https://github.com/Me-AU) · [Research notes and team credit](RESEARCH.md)

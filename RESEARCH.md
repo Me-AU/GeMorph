@@ -1,53 +1,62 @@
 # GeMorph research workstreams
 
-[Project overview](README.md) · [NUST project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic)
+[Project overview](README.md) · [Project story](https://me-au.github.io/engineering-case-studies/story-geomorph.html) · [NUST project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic)
 
-My two teammates and I [studied the relationship between genomic information and 3D facial shape and appearance](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic). I co-designed the study and worked across data preparation, modeling, evaluation and the reporting app. We had to separate three questions before we could interpret a convincing render.
+A face can look plausible even if the model has learned very little about the person it represents. In our [NUST research prototype](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic), we studied how genomic information relates to facial shape and appearance. I co-designed the study with my teammates and worked across data preparation, modeling, evaluation and reporting.
 
 ## Three questions that need different evidence
 
-| Question | Comparison | What a reviewer can inspect here |
+| Question | What would tell us? | Evidence available here |
 |---|---|---|
-| Can the representation preserve shape? | Compare a mesh with its reconstruction in the original units. | A [known-offset test](https://github.com/Me-AU/spiralnet_plus) and a [local displacement map](https://me-au.github.io/engineering-case-studies/geometry.html). |
-| Can we separate texture from geometry? | Change the material while keeping the coordinates fixed. | [Two UV samples](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/geometry-surface-preparation.md) on the same surface. |
-| Does genomic information improve prediction? | A separate study would need held-out participants and a clearly specified baseline. | The [NUST team record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) describes the research scope. No individual accuracy estimate is published here. |
-
-The first two checks let a reviewer identify implementation errors before interpreting any model output. One example came from the reference helper. It reused the first mesh’s faces even when the second mesh used a different order. In the public example I reject that mismatch before calculating an average.
+| How much shape survives compression? | Compare the original mesh with its reconstruction in the same coordinate system. | A [known displacement](https://github.com/Me-AU/spiralnet_plus) checks the scale. A [local error map](https://me-au.github.io/engineering-case-studies/geometry.html) shows where points moved. |
+| Is an apparent change in the surface actually a change in color? | Hold the vertices still and vary how the texture maps onto them. | [Two samples of the same material](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/geometry-surface-preparation.md) land on different colors. |
+| How much does genomic information contribute? | This would require a comparison against a defined baseline on independent participants. | The [university record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) documents the project’s scope. Individual predictive accuracy remains an open question here. |
 
 ## Autoencoder and reconstruction
 
-Start with a simpler question than prediction. If we already have a mesh, how much of its shape do we retain after compressing and reconstructing it? An encoder turns the shape into a compact representation. A decoder turns that representation back into coordinates. Comparing the result to the original tells us what changed in that round trip.
+An autoencoder compresses a mesh into a smaller set of numbers and then reconstructs its coordinates. Starting with a known shape gives us something concrete to compare against. I wanted to know both how far the reconstruction moved and where it moved most.
 
-I worked on three parts of that comparison.
+### When averaging goes wrong
 
-1. **Choose a reference.** I averaged corresponding vertices on aligned meshes. If two meshes use different point orderings, a coordinate-by-coordinate average can blend unrelated locations. [Try the two-triangle example](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/mesh-reference-geometry.md).
-2. **Restore the coordinate scale.** Error in normalized training coordinates can be hard to interpret. In my separate [SpiralNet++ adaptation](https://github.com/Me-AU/spiralnet_plus), a controlled test checks that restoring the scale recovers a known displacement.
-3. **Map the error.** For corresponding points I measured the Euclidean distance between the two positions. The mean summarizes the fit. Plotting each distance on the mesh reveals where the fit breaks down.
+I built a reference shape by averaging corresponding vertices on aligned meshes. That assumes vertex 17 on one mesh represents the same location on the other. A matching vertex count alone tells us very little.
 
-[![A synthetic surface with a localized bump. The heatmap locates the largest deviation at a small patch of vertices.](https://raw.githubusercontent.com/Me-AU/mesh-fit-diagnostics/main/assets/mesh-fit-preview.png)](https://github.com/Me-AU/mesh-fit-diagnostics)
+I found a separate issue in the original averaging code. It kept the first mesh’s triangles even when the second mesh listed their corners in a different order. Reversing two corners can flip the direction a triangle faces without moving any of its vertices. A distance check alone would return zero.
 
-*In this independent example, one small region moves by 0.22 units at its peak. Across the full 1,089-point grid the mean is only 0.013. The displacement is deliberately introduced so the expected answer is known.*
+In the [two-triangle example](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/mesh-reference-geometry.md), I added a check that rejects a mismatch in the ordered faces before averaging. Alignment and point correspondence still have to be established separately.
+
+### What the mean leaves out
+
+For each pair of corresponding vertices I measured the straight-line distance between their positions. Mapping those distances back onto the surface keeps the location of each discrepancy visible.
+
+[![Synthetic reference and altered surface beside a heatmap showing a localized bump.](https://raw.githubusercontent.com/Me-AU/mesh-fit-diagnostics/main/assets/mesh-fit-preview.png)](https://github.com/Me-AU/mesh-fit-diagnostics)
+
+*For this independent check I introduced a bump with a peak of **0.22 units**. Most of the 1,089 vertices barely moved. Across the whole surface the mean was **0.013 units**. The bright patch tells a reviewer where to look.*
 
 [Reproduce the figure](https://github.com/Me-AU/mesh-fit-diagnostics#reproduce-the-figure) · [Check the reference geometry](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/mesh-reference-geometry.md)
 
 ### Related geometric learning experiments
 
-In [SpiralNet++](https://github.com/Me-AU/spiralnet_plus) I checked whether de-normalization restored the expected distance. In [3D-CGAN](https://github.com/Me-AU/3D-CGAN) I checked what the discriminator returned when the final batch held one mesh. These adaptations explore different engineering questions. The [CPU checks](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md#geometry-adaptation-checks) exercise the interfaces without training the research models.
+I adapted two existing implementations and wrote [CPU checks](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md#geometry-adaptation-checks) to isolate specific behaviors without training a model.
+
+- In my [SpiralNet++ fork](https://github.com/Me-AU/spiralnet_plus), I saved the dataset statistics used for normalization. The evaluator reported **0.000** for an exact match and **2.000** for a known shift after restoring the scale. [Original implementation by Shunwang Gong and contributors](https://github.com/sw-gong/spiralnet_plus)
+- In my [3D-CGAN fork](https://github.com/Me-AU/3D-CGAN), I changed the mesh loader and model interfaces. With two meshes the discriminator returned a vector of two scores. A final batch of one produced a scalar, which can break code that expects a vector. [Original PyTorch implementation](https://github.com/cihanongun/3D-CGAN)
 
 ## Ancestry research
 
-The team explored ancestry as population-level research context. I worked with my teammates to integrate and maintain existing research components. Their original research teams developed the underlying methods. I treated this as context for the experiments. A population-level association cannot establish an individual’s appearance.
+We considered ancestry as population-level context for the study. I worked with my teammates to integrate and maintain existing research tools. The original research teams developed the underlying methods. A population-level association cannot establish an individual’s appearance.
 
 ## Trait and pigmentation research
 
-I planned the appearance experiments with my teammates and worked on the analysis and modeling notebooks. An error in surface color and an error in the position of a vertex call for different checks.
+I planned appearance experiments with my teammates and worked on the analysis and modeling notebooks. I also built two ways to apply color to a mesh. One assigned colors to indexed regions. The other used Blender’s UV coordinates to place a texture on the surface.
 
-The [UV example](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/geometry-surface-preparation.md) keeps the mesh fixed and samples a two-color material. It isolates the display step. Evaluating trait predictions would require separate data and validation.
+In the [controlled UV example](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/geometry-surface-preparation.md), moving the sample from `u = 0.25` to `u = 0.75` changes teal to rust. The triangles stay put. This gives us a way to isolate a misplaced color before questioning the geometry.
 
 ## What the measurements establish
 
-The synthetic exercise tests the geometry calculation. A trained model’s reconstruction error would measure something different, and a prediction study would also need independent participants, a baseline and a clearly defined evaluation protocol. The public examples make no estimate of individual predictive accuracy.
+A known offset tells us whether the evaluator recovers the expected distance. A reconstruction experiment asks how much information the model retains about a shape it has already seen as input. Neither result tells us how accurately the system could predict an unseen person’s appearance. The numerical examples on this page come from controlled software checks.
 
 ## Team and project context
 
-The [NUST SEECS project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) credits the students and supervisors. The original research components, participant materials and model artifacts remain private. [See the separate product walkthrough](README.md#from-research-to-a-product-workflow)
+Syed Ahsan Ullah Tanweer, Navaira Rehman and Syeda Fatima Roshan Haneef completed the final-year project in 2025. The [NUST SEECS project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) credits supervisors Muhammad Moazam Fraz, Maajid Maqbool and Muhammad Asghar. The original research components, participant materials and model artifacts remain private.
+
+[Follow a simulated request through the reporting app](README.md#from-research-to-a-product-workflow)
