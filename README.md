@@ -2,9 +2,9 @@
 
 **3D facial modeling from genomic data · NUST SEECS · 2025**
 
-GeMorph began as a question at NUST. What could we learn about 3D facial shape from genomic information, and how could we evaluate a reconstruction without relying on how convincing it looked?
+My two teammates and I built GeMorph at NUST to study how genomic information relates to 3D facial shape and appearance. We needed a way to judge a reconstruction even when two surfaces looked almost identical.
 
-My two teammates and I built a prototype spanning computational genomics, 3D modeling and a reporting application. As technical co-founder, I co-designed our experiments, developed the geometry and evaluation tools, and built the reporting workflow across Flutter and FastAPI.
+As technical co-founder, I co-designed the study and experiments, worked on the models, and built tools to locate errors on a mesh. I also built the Flutter and FastAPI workflow that takes a research request through processing to a report the user can return to.
 
 **[Explore the 3D error map](https://me-au.github.io/engineering-case-studies/geometry.html)** · **[Try the recreated app](https://me-au.github.io/engineering-case-studies/app.html)**
 

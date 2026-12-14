@@ -2,7 +2,7 @@
 
 [Project overview](README.md) · [NUST project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic)
 
-Our [NUST project](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) explored whether genomic information could help model aspects of facial shape and appearance. I worked with my two teammates on the study design, data preparation, modeling and the application. The most useful distinction in our evaluation was between a problem with the shape itself and a problem with how it was displayed.
+My two teammates and I [studied the relationship between genomic information and 3D facial shape and appearance](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic). I co-designed the study and worked across data preparation, modeling, evaluation and the reporting app. We had to separate three questions before we could interpret a convincing render.
 
 ## Three questions that need different evidence
 
