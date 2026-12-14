@@ -2,19 +2,19 @@
 
 **3D facial modeling from genomic data · NUST SEECS research prototype · 2025**
 
-How much could genomic information tell us about the shape and appearance of a face? My two teammates and I took on that question for our [final-year project at NUST](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic). We wanted to build a textured 3D model and understand which parts of the result we could trust.
+How much of the shape of a face can we infer from genomic information? Navaira Rehman, Syeda Fatima Roshan Haneef and I studied this question for our [final-year project at NUST](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic). We brought computational genomics, geometric deep learning and 3D visualization together in a research prototype.
 
-I co-designed the experiments and worked on the models with the team. I built the tools we used to compare 3D surfaces and the Flutter and FastAPI workflow for retrieving reports. Our prototype took [first place in the industry category at SEECS Open House 2025](https://www.gemorph.com/).
+I worked across the study, from planning experiments and preparing data to modeling shape and appearance with my teammates. I built the geometry tools we used to inspect reconstructions and the Flutter and FastAPI app for retrieving reports. Our work won [first place in the industry category at SEECS Open House 2025](https://www.gemorph.com/).
 
 **[Read the project story](https://me-au.github.io/engineering-case-studies/story-geomorph.html)** · **[Explore the 3D error map](https://me-au.github.io/engineering-case-studies/geometry.html)** · **[Try the recreated app](https://me-au.github.io/engineering-case-studies/app.html)**
 
 ## My contribution
 
-**At NUST**, Navaira Rehman, Syeda Fatima Roshan Haneef and I shared the research design, implementation and evaluation. I wanted us to be able to spot local errors in a reconstruction. A whole patch of vertices can move while two renderings still look nearly identical.
+**Research.** A mean error tells us little about where a surface lost detail. In an [independent experiment on generated surfaces](https://github.com/Me-AU/mesh-fit-diagnostics/tree/main/experiment), I fitted a model that reduced mean reconstruction error on held-out shapes. When I added a narrow bump to each shape, the model preserved only 10% of its height on average. The [research notes](RESEARCH.md) explain why reconstructing a known shape and predicting a face require different evidence.
 
-**As technical co-founder**, I now work on GeMorph’s investigative software. I co-designed how our software searches case records and built checks that let an investigator trace individual statements to their sources. If one explanation lacks support, the investigator can still see the facts the records establish. [Try a separate example with fictional records.](https://github.com/Me-AU/claim-evidence-tracer)
+**As technical co-founder**, I work across our research and investigative AI platform. I co-designed how the system retrieves case records and built the review path that lets investigators check a claim against its sources. When our reviewer added a claim of its own, I changed what it was allowed to evaluate. [Read about the failure and the fix](https://me-au.github.io/engineering-case-studies/story-investigation.html).
 
-The research continues alongside that work. In 2026 the Punjab Information Technology Board [selected GeMorph for its Accelerate Punjab incubation program](https://www.gemorph.com/).
+In 2026 the Punjab Information Technology Board [selected GeMorph for its Accelerate Punjab incubation program](https://www.gemorph.com/).
 
 ## How the work fits together
 

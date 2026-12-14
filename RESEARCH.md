@@ -16,6 +16,22 @@ A face can look plausible even if the model has learned very little about the pe
 
 An autoencoder compresses a mesh into a smaller set of numbers and then reconstructs its coordinates. Starting with a known shape gives us something concrete to compare against. I wanted to know both how far the reconstruction moved and where it moved most.
 
+### How much detail survives compression?
+
+I ran a separate public experiment using principal component analysis (PCA). The inputs are generated surfaces with a common grid, so every vertex has a known counterpart. I fitted the model on 128 smooth surfaces and evaluated it on 32 others. The baseline always returns the training mean. The ten-component model uses each test surface as input.
+
+| Test on generated geometry | Mean vertex error |
+|---|---:|
+| Training mean on held-out smooth surfaces | 0.0943 |
+| Ten components on the same surfaces | 0.0059 |
+| Ten components on copies with a narrow bump | 0.0091 |
+
+![Generated reference surfaces and the loss of local detail in reconstruction](https://raw.githubusercontent.com/Me-AU/mesh-fit-diagnostics/main/experiment/results.svg)
+
+I added a bump 0.22 units high to each test surface and compared each reconstruction with its smooth counterpart. The model preserved **10% of the added height** at the center on average. A small overall error hid most of the feature I had deliberately introduced.
+
+[Run the experiment and inspect the results](https://github.com/Me-AU/mesh-fit-diagnostics/tree/main/experiment). These are measurements of shape compression on synthetic geometry. They provide no estimate of genomic prediction accuracy.
+
 ### When averaging goes wrong
 
 I built a reference shape by averaging corresponding vertices on aligned meshes. That assumes vertex 17 on one mesh represents the same location on the other. A matching vertex count alone tells us very little.
@@ -53,7 +69,7 @@ In the [controlled UV example](https://github.com/Me-AU/engineering-case-studies
 
 ## What the measurements establish
 
-A known offset tells us whether the evaluator recovers the expected distance. A reconstruction experiment asks how much information the model retains about a shape it has already seen as input. Neither result tells us how accurately the system could predict an unseen person’s appearance. The numerical examples on this page come from controlled software checks.
+A known offset tells us whether the evaluator recovers the expected distance. A reconstruction experiment asks how much information the model retains about a shape it has already seen as input. Neither result tells us how accurately the system could predict an unseen person’s appearance. The numerical examples here come from controlled software checks and the independent PCA experiment.
 
 ## Team and project context
 
