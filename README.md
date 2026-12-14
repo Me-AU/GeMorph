@@ -2,13 +2,29 @@
 
 **3D facial modeling from genomic data · NUST SEECS · 2025**
 
-My teammates and I built a research prototype that brought together genomic data preparation, trait modeling, 3D facial geometry and a reporting application. I’m Syed Ahsan Ullah Tanweer, technical co-founder at GeMorph. I worked across the project, from deciding which experiments to run to building the tools and application we used to inspect the results.
+GeMorph began as a question at NUST. What could we learn about 3D facial shape from genomic information, and how could we evaluate a reconstruction without relying on how convincing it looked?
+
+My two teammates and I built a prototype spanning computational genomics, 3D modeling and a reporting application. As technical co-founder, I co-designed our experiments, developed the geometry and evaluation tools, and built the reporting workflow across Flutter and FastAPI.
+
+**[Explore the 3D error map](https://me-au.github.io/engineering-case-studies/geometry.html)** · **[Try the recreated app](https://me-au.github.io/engineering-case-studies/app.html)**
 
 [University project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) · [Research and evaluation](RESEARCH.md) · [Run a mesh comparison](https://github.com/Me-AU/mesh-fit-diagnostics#run-it) · [Application walkthrough](#from-research-to-a-product-workflow)
 
 ## How the work fits together
 
-Our team had to answer three different questions. What information could we extract from the input? How should we represent shape and appearance? How could someone examine the result and see its limitations?
+The research brought together two lines of work. We studied the information available in the inputs and, separately, how to represent and evaluate a surface. A plausible rendering alone could not answer either question.
+
+~~~mermaid
+flowchart TD
+    A[Research question] --> B[Genomic and trait studies]
+    A --> C[3D reference geometry]
+    B --> D[Team modeling experiments]
+    C --> D
+    D --> E[Shape and appearance review]
+    E --> F[Application and report]
+~~~
+
+*Research scope of the team prototype. The public demonstrations use synthetic geometry and simulated requests.*
 
 | Stage | What we worked on | Where I focused |
 |---|---|---|
@@ -62,6 +78,8 @@ I used a replaceable HTTP client to test the Flutter submission and report scree
 The team investigated [shape representation](RESEARCH.md#autoencoder-and-reconstruction), [ancestry as research context](RESEARCH.md#ancestry-research) and [trait-specific questions](RESEARCH.md#trait-and-pigmentation-research). Each has different evaluation requirements. The public geometry examples measure controlled changes to synthetic shapes. They cannot establish predictive accuracy for an individual.
 
 ## My contribution
+
+The final-year project gave us a research prototype. Building a product around it meant deciding what a user should see when a result was still processing, which measurements belonged in the report and how to test the client independently of the research environment. I worked on those decisions alongside the modeling work.
 
 Navaira Rehman, Syeda Fatima Roshan Haneef and I built the [NUST student project](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic). We shared the experimental design, implementation and evaluation. I carried the geometry work through to the reporting workflow so we could inspect a result in the application.
 
