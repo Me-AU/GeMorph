@@ -2,11 +2,17 @@
 
 [Project overview](README.md) · [NUST project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic)
 
-I co-designed our research plan around a question that followed us from early experiments to the application. When a result looks wrong, how can we tell whether the difference comes from geometry, surface appearance or a separate model assumption? Our team examined these questions separately.
+Our [NUST project](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) explored whether genomic information could help model aspects of facial shape and appearance. I worked with my two teammates on the study design, data preparation, modeling and the application. The most useful distinction in our evaluation was between a problem with the shape itself and a problem with how it was displayed.
 
 ## Autoencoder and reconstruction
 
-An autoencoder compresses a shape into a smaller representation and reconstructs it. We wanted to understand how much local detail survived that round trip. I developed the reference geometry workflow and measured differences between corresponding mesh vertices.
+Start with a simpler question than prediction. If we already have a mesh, how much of its shape do we retain after compressing and reconstructing it? An encoder turns the shape into a compact representation. A decoder turns that representation back into coordinates. Comparing the result to the original tells us what changed in that round trip.
+
+I worked on three parts of that comparison.
+
+1. **Choose a reference.** I averaged corresponding vertices on aligned meshes. If two meshes use different point orderings, a coordinate-by-coordinate average can blend unrelated locations. [Try the two-triangle example](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/mesh-reference-geometry.md).
+2. **Restore the coordinate scale.** Error in normalized training coordinates can be hard to interpret. In my separate [SpiralNet++ adaptation](https://github.com/Me-AU/spiralnet_plus), a controlled test checks that restoring the scale recovers a known displacement.
+3. **Map the error.** For corresponding points I measured the Euclidean distance between the two positions. The mean summarizes the fit. Plotting each distance on the mesh reveals where the fit breaks down.
 
 [![A synthetic surface with a localized bump. The heatmap locates the largest deviation at a small patch of vertices.](https://raw.githubusercontent.com/Me-AU/mesh-fit-diagnostics/main/assets/mesh-fit-preview.png)](https://github.com/Me-AU/mesh-fit-diagnostics)
 
@@ -16,13 +22,17 @@ An autoencoder compresses a shape into a smaller representation and reconstructs
 
 ## Ancestry research
 
-The team explored ancestry as population-level research context. I worked with my teammates to integrate and maintain existing research components. Their original research teams developed the underlying methods. Population-level information carries uncertainty and cannot establish an individual's appearance.
+The team explored ancestry as population-level research context. I worked with my teammates to integrate and maintain existing research components. Their original research teams developed the underlying methods. I treated this as context for the experiments. A population-level association cannot establish an individual’s appearance.
 
 ## Trait and pigmentation research
 
 I planned the appearance experiments with my teammates and worked on the analysis and modeling notebooks. An error in surface color and an error in the position of a vertex call for different checks.
 
 The [UV example](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/geometry-surface-preparation.md) keeps the mesh fixed and samples a two-color material. It isolates the display step. Evaluating trait predictions would require separate data and validation.
+
+## What the measurements establish
+
+The synthetic exercise tests the geometry calculation. A trained model’s reconstruction error would measure something different, and a prediction study would also need independent participants, a baseline and a clearly defined evaluation protocol. The public examples make no estimate of individual predictive accuracy.
 
 ## Team and project context
 

@@ -1,12 +1,27 @@
 # GeMorph
 
-**3D facial modeling · NUST SEECS · 2025 final-year project**
+**3D facial modeling from genomic data · NUST SEECS · 2025**
 
-I’m Syed Ahsan Ullah Tanweer, technical co-founder at GeMorph. My two teammates and I began at NUST with a research question. What could we learn about the relationship between genomic information and 3D facial shape?
+My teammates and I built a research prototype that brought together genomic data preparation, trait modeling, 3D facial geometry and a reporting application. I’m Syed Ahsan Ullah Tanweer, technical co-founder at GeMorph. I worked across the project, from deciding which experiments to run to building the tools and application we used to inspect the results.
 
-I co-designed the study, planned experiments and built the prototype with my team. I wanted to know where a reconstruction went wrong, even when the average error was small. I developed tools to compare surfaces point by point and carried that work into our Flutter and FastAPI application.
+[University project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) · [Research and evaluation](RESEARCH.md) · [Run a mesh comparison](https://github.com/Me-AU/mesh-fit-diagnostics#run-it) · [Application walkthrough](#from-research-to-a-product-workflow)
 
-[Run the mesh comparison](https://github.com/Me-AU/mesh-fit-diagnostics#run-it) · [Walk through the app](#from-research-to-a-product-workflow) · [NUST project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic)
+## How the work fits together
+
+Our team had to answer three different questions. What information could we extract from the input? How should we represent shape and appearance? How could someone examine the result and see its limitations?
+
+| Stage | What we worked on | Where I focused |
+|---|---|---|
+| Research design | Define the roles of genomic inputs, population context and physical traits. | Plan experiments with the team, integrate research tools and work through the modeling notebooks. |
+| Shape and appearance | Build a reference shape, study reconstruction and apply surface materials. | Prepare aligned meshes, compare corresponding points and build tools for assigning colors and textures. |
+| Evaluation | Find where a reconstructed shape departs from its reference. | Measure vertex displacements and look for large local errors hidden in a global average. |
+| Application | Take a request from submission through processing to a report. | Develop the Flutter and FastAPI workflow and test the client and backend. |
+
+A useful example came from evaluation. Two surfaces can look similar and still differ sharply in one region. I built a [public tool](https://github.com/Me-AU/mesh-fit-diagnostics) that makes this easy to check on a synthetic surface.
+
+[![Reference mesh, perturbed surface and local displacement](https://raw.githubusercontent.com/Me-AU/mesh-fit-diagnostics/main/assets/mesh-fit-preview.png)](RESEARCH.md)
+
+*Mean displacement is 0.013 units across 1,089 vertices. The peak is 0.22. The example uses a known offset so you can check the measurement.*
 
 ## From research to a product workflow
 
@@ -32,11 +47,7 @@ sequenceDiagram
     API-->>App: Report R-104
 ```
 
-I implemented the report view and status polling and changed how the backend processed requests. I also made the app's HTTP client replaceable for tests and wrote tests for submission and report retrieval. [Read the application case](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/prototype-to-report.md)
-
-## How the work fits together
-
-A 3D shape can look plausible even if its vertices are in the wrong order. Before comparing two surfaces, we needed a way to tell which points corresponded. I built tools for constructing reference shapes, assigning surface materials and measuring differences between aligned meshes.
+I used a replaceable HTTP client to test the Flutter submission and report screens. On the FastAPI side, I changed the processing flow and wrote endpoint tests. If a request is still pending, the client can check again using its receipt instead of starting another job. [Read the application case](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/prototype-to-report.md)
 
 ## See the engineering
 
@@ -52,7 +63,7 @@ The team investigated [shape representation](RESEARCH.md#autoencoder-and-reconst
 
 ## My contribution
 
-Navaira Rehman, Syeda Fatima Roshan Haneef and I built the [NUST student project](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic). We made research and engineering decisions together, from choosing experiments to evaluating the prototype.
+Navaira Rehman, Syeda Fatima Roshan Haneef and I built the [NUST student project](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic). We shared the experimental design, implementation and evaluation. I carried the geometry work through to the reporting workflow so we could inspect a result in the application.
 
 **Access.** This repository is a public project guide. All four linked research components are private. The walkthrough and linked geometry examples work without initializing any submodules.
 
