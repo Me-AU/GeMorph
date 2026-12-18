@@ -1,10 +1,10 @@
 # GeMorph
 
-**Forensic research · Computational genomics and 3D computer vision · NUST SEECS**
+**Computational genomics and 3D vision · From a NUST research prototype to an investigative AI company**
 
-When a DNA profile has no match in a reference database, what could an investigator still learn about a person’s appearance? For our [final-year research project at NUST](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic), Navaira Rehman, Syeda Fatima Roshan Haneef and I studied how genomic information relates to facial shape and pigmentation. Our prototype won [Best Industrial Project at SEECS Open House 2025](https://www.linkedin.com/posts/ahsan-ullah-tanweer_were-proud-to-announce-that-gemorph-won-activity-7331298245375143937-69jc).
+When DNA yields no database match, could it still offer an investigative lead? In our [NUST research project](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic), Navaira Rehman, Syeda Fatima Roshan Haneef and I studied how much genomic information can tell us about facial shape and pigmentation. Our prototype won [Best Industrial Project at SEECS Open House 2025](https://www.linkedin.com/posts/ahsan-ullah-tanweer_were-proud-to-announce-that-gemorph-won-activity-7331298245375143937-69jc).
 
-I co-designed the experiments, built tools to locate errors on 3D surfaces and developed the Flutter and FastAPI reporting workflow.
+I co-designed the experiments, mapped where 3D reconstructions lost detail and built the Flutter and FastAPI workflow that let users return for a report after processing. The project grew into [GeMorph](https://www.gemorph.com/), where I’m now the technical co-founder.
 
 **[Explore the research and its limits](RESEARCH.md)** · [Try the recreated app](https://me-au.github.io/engineering-case-studies/app.html) · [From university project to startup](https://me-au.github.io/engineering-case-studies/story-geomorph.html)
 
@@ -12,13 +12,13 @@ I co-designed the experiments, built tools to locate errors on 3D surfaces and d
 
 ### Building GeMorph
 
-As technical co-founder of [GeMorph](https://www.gemorph.com/), I also work on investigative AI. When two reports give different causes for the same event, an investigator needs to see both accounts and the evidence behind each. I co-designed the search planner and built the review logic that keeps supported findings in an answer when its explanation fails a citation check. [Follow a fictional investigation](https://me-au.github.io/engineering-case-studies/story-investigation.html).
+I co-designed the search planner for our investigative AI and built the logic that checks each claim against the records it cites. When reports disagree about the cause of an event, an investigator can still trace its timing to the original record and compare the competing accounts. [Follow a fictional investigation](https://me-au.github.io/engineering-case-studies/story-investigation.html).
 
 In 2026 the Punjab Information Technology Board [selected GeMorph for its Accelerate Punjab incubation program](https://www.gemorph.com/).
 
 ### From reference meshes to a report
 
-I built a reference surface by averaging corresponding points on aligned meshes. For the app, I used a persistent request ID so users could leave while a report was processing and retrieve it later. [Follow one request through Flutter and FastAPI](#from-research-to-a-product-workflow).
+I averaged corresponding points on aligned meshes to create a reference face. That gave us a starting shape and a natural baseline for [testing what the genomic input contributes](RESEARCH.md#how-i-would-test-the-genomic-contribution). In the app, I used a persistent request ID to connect a submission to its status and report. [Follow one request through Flutter and FastAPI](#from-research-to-a-product-workflow).
 
 ### Finding the detail a model loses
 

@@ -2,11 +2,13 @@
 
 [Project overview](README.md) · [Project story](https://me-au.github.io/engineering-case-studies/story-geomorph.html) · [NUST project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic)
 
-**Does a model given genomic information predict facial shape more accurately than an average face would?** That is the comparison I would want to see before relying on an individual prediction. Our three-person team at NUST explored this question in a forensic research prototype. An image alone cannot answer it.
+**Can genomic information predict facial shape more accurately than an average face?** A model could generate a plausible face by learning what faces generally look like. To measure what it learned about one person, we would need to compare its prediction with a reference face on participants held out of model development. That comparison remains an open question here.
+
+Navaira Rehman and I explored a related problem in [our review preprint on cross-modal learning](https://github.com/Me-AU/Me-AU/blob/main/CASE-STUDIES.md#selected-publications). If a model reconstructs an image from brain activity, for example, which details came from the recording? Across 25 core studies we examined how researchers test the contribution of the input.
 
 ## What our team studied
 
-Our [university project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) describes work on generative modeling, including a conditional autoencoder for refining a reference shape, and separate classifiers for pigmentation. The distinction matters. Changing the geometry moves points in space. Changing a texture can alter how a face looks while leaving every point in place.
+Our [university project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) describes how our team studied a conditional autoencoder for refining a reference shape and separate classifiers for pigmentation. We needed different ways to inspect each result. A texture can change how a face looks while every vertex stays in place.
 
 I co-designed experiments, worked on modeling and analysis with my teammates and built tools for inspecting the results. Three decisions shaped my work.
 
