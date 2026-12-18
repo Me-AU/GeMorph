@@ -24,6 +24,14 @@ The university record establishes the scope of our work. It does not provide a h
 | Is an apparent change in the surface actually a change in color? | Hold the vertices still and vary how the texture maps onto them. | [Two samples of the same material](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/geometry-surface-preparation.md) land on different colors. |
 | How much does genomic information contribute? | This would require a comparison against a defined baseline on independent participants. | The [university record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) documents the project’s scope. Individual predictive accuracy remains an open question here. |
 
+### How I would test the genomic contribution
+
+I would compare two predictions for each held-out participant. One would use the same reference shape for everyone. The other would use the genomic input. I would construct the reference and fit the model using only training participants, then compare both predictions with the same aligned target.
+
+I would report the paired difference in surface error for each participant, its uncertainty across participants and the regions where the model lost detail. That would show whether any gain over the reference was consistent or concentrated in a few examples. This is a proposed evaluation. The public material contains no result for that comparison.
+
+**Checking the measurement first.** In a separate [SpiralNet++ adaptation](https://github.com/Me-AU/spiralnet_plus), I saved the normalization statistics needed to recover the original scale. With fixed predictions, the evaluator reported zero for an exact match and two for an offset of two units. [Reproduce the scale check](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md#geometry-adaptation-checks).
+
 ## Autoencoder and reconstruction
 
 An autoencoder compresses a mesh into a smaller set of numbers and then reconstructs its coordinates. Starting with a known shape gives us something concrete to compare against. I wanted to know both how far the reconstruction moved and where it moved most.

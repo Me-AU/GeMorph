@@ -4,11 +4,21 @@
 
 When a DNA profile has no match in a reference database, what could an investigator still learn about a person’s appearance? For our [final-year research project at NUST](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic), Navaira Rehman, Syeda Fatima Roshan Haneef and I studied how genomic information relates to facial shape and pigmentation. Our prototype won [Best Industrial Project at SEECS Open House 2025](https://www.linkedin.com/posts/ahsan-ullah-tanweer_were-proud-to-announce-that-gemorph-won-activity-7331298245375143937-69jc).
 
-I co-designed the experiments, built tools to locate errors on 3D surfaces and developed the Flutter and FastAPI reporting workflow. A user could leave while a request was processing, then return to the same request and retrieve the finished report.
+I co-designed the experiments, built tools to locate errors on 3D surfaces and developed the Flutter and FastAPI reporting workflow.
 
 **[Explore the research and its limits](RESEARCH.md)** · [Try the recreated app](https://me-au.github.io/engineering-case-studies/app.html) · [From university project to startup](https://me-au.github.io/engineering-case-studies/story-geomorph.html)
 
 ## My contribution
+
+### Building GeMorph
+
+As technical co-founder of [GeMorph](https://www.gemorph.com/), I also work on investigative AI. When two reports give different causes for the same event, an investigator needs to see both accounts and the evidence behind each. I co-designed the search planner and built the review logic that keeps supported findings in an answer when its explanation fails a citation check. [Follow a fictional investigation](https://me-au.github.io/engineering-case-studies/story-investigation.html).
+
+In 2026 the Punjab Information Technology Board [selected GeMorph for its Accelerate Punjab incubation program](https://www.gemorph.com/).
+
+### From reference meshes to a report
+
+I built a reference surface by averaging corresponding points on aligned meshes. For the app, I used a persistent request ID so users could leave while a report was processing and retrieve it later. [Follow one request through Flutter and FastAPI](#from-research-to-a-product-workflow).
 
 ### Finding the detail a model loses
 
@@ -19,12 +29,6 @@ In a separate [experiment on synthetic surfaces](https://github.com/Me-AU/mesh-f
 [![Cross-section through one synthetic surface and an error map. The reconstruction misses the narrow peak.](https://raw.githubusercontent.com/Me-AU/mesh-fit-diagnostics/main/experiment/results.svg)](https://github.com/Me-AU/mesh-fit-diagnostics#a-reconstruction-experiment)
 
 *The ten-component model retained only 10% of the added height on average. This test measures how faithfully a model reconstructs a shape it sees. It cannot tell us how accurately genomic information predicts anyone’s appearance.*
-
-### Building GeMorph
-
-As technical co-founder of [GeMorph](https://www.gemorph.com/), I also work on investigative AI. When two reports give different causes for the same event, an investigator needs to see both accounts and the evidence behind each. I co-designed the search planner and built the review logic that keeps supported findings in an answer when its explanation fails a citation check. [Follow a fictional investigation](https://me-au.github.io/engineering-case-studies/story-investigation.html).
-
-In 2026 the Punjab Information Technology Board [selected GeMorph for its Accelerate Punjab incubation program](https://www.gemorph.com/).
 
 ## How the work fits together
 
