@@ -2,13 +2,25 @@
 
 [Project overview](README.md) · [Project story](https://me-au.github.io/engineering-case-studies/story-geomorph.html) · [NUST project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic)
 
-A face can look plausible even if the model has learned very little about the person it represents. In our [NUST research prototype](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic), we studied how genomic information relates to facial shape and appearance. I co-designed the study with my teammates and worked across data preparation, modeling, evaluation and reporting.
+**Does a model given genomic information predict facial shape more accurately than an average face would?** That is the comparison I would want to see before relying on an individual prediction. Our three-person team at NUST explored this question in a forensic research prototype. An image alone cannot answer it.
+
+## What our team studied
+
+Our [university project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) describes work on generative modeling, including a conditional autoencoder for refining a reference shape, and separate classifiers for pigmentation. The distinction matters. Changing the geometry moves points in space. Changing a texture can alter how a face looks while leaving every point in place.
+
+I co-designed experiments, worked on modeling and analysis with my teammates and built tools for inspecting the results. Three decisions shaped my work.
+
+- **What can we average?** I built a reference surface from aligned meshes. Each vertex needs to represent the same location across shapes. I investigated how a change in triangle order could slip past a distance check.
+- **What should a reviewer see?** I mapped errors onto the mesh so that a small region with a poor fit would remain visible alongside a global score. I also compared two ways of assigning color to the surface.
+- **How does someone return to the result?** I built the [Flutter and FastAPI reporting workflow](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/prototype-to-report.md) around a persistent request ID. It connects a submission to its status and report.
+
+The university record establishes the scope of our work. It does not provide a held-out individual prediction result against a reference model. The examples below make specific engineering decisions reproducible with invented geometry.
 
 ## Three questions that need different evidence
 
 | Question | What would tell us? | Evidence available here |
 |---|---|---|
-| How much shape survives compression? | Compare the original mesh with its reconstruction in the same coordinate system. | A [known displacement](https://github.com/Me-AU/spiralnet_plus) checks the scale. A [local error map](https://me-au.github.io/engineering-case-studies/geometry.html) shows where points moved. |
+| How much shape survives compression? | Compare the original mesh with its reconstruction in the same coordinate system. | A [paired experiment](https://github.com/Me-AU/mesh-fit-diagnostics#a-reconstruction-experiment) measures retained detail. A [known displacement](https://github.com/Me-AU/spiralnet_plus) checks the evaluator’s scale. |
 | Is an apparent change in the surface actually a change in color? | Hold the vertices still and vary how the texture maps onto them. | [Two samples of the same material](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/geometry-surface-preparation.md) land on different colors. |
 | How much does genomic information contribute? | This would require a comparison against a defined baseline on independent participants. | The [university record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) documents the project’s scope. Individual predictive accuracy remains an open question here. |
 
@@ -20,17 +32,20 @@ An autoencoder compresses a mesh into a smaller set of numbers and then reconstr
 
 I ran a separate public experiment using principal component analysis (PCA). The inputs are generated surfaces with a common grid, so every vertex has a known counterpart. I fitted the model on 128 smooth surfaces and evaluated it on 32 others. The baseline always returns the training mean. The ten-component model uses each test surface as input.
 
-| Test on generated geometry | Mean vertex error |
-|---|---:|
-| Training mean on held-out smooth surfaces | 0.0943 |
-| Ten components on the same surfaces | 0.0059 |
-| Ten components on copies with a narrow bump | 0.0091 |
+| Comparison on generated geometry | Mean vertex error | Mean of each surface’s worst error |
+|---|---:|---:|
+| Training mean on held-out smooth surfaces | 0.0943 | 0.2465 |
+| Ten components on the same smooth surfaces | 0.0059 | 0.0177 |
+| Six components on copies with a narrow bump | 0.0257 | 0.1927 |
+| Ten components on the same copies | 0.0091 | 0.1958 |
 
 ![Generated reference surfaces and the loss of local detail in reconstruction](https://raw.githubusercontent.com/Me-AU/mesh-fit-diagnostics/main/experiment/results.svg)
 
-I added a bump 0.22 units high to each test surface and compared each reconstruction with its smooth counterpart. The model preserved **10% of the added height** at the center on average. A small overall error hid most of the feature I had deliberately introduced.
+I added a bump 0.22 grid units high to each held-out surface. Moving from six to ten components reduced mean error on every altered surface. Yet the largest error grew on **17 of 32 surfaces**. If I had chosen a model by average error alone, I would have missed that tradeoff.
 
-[Run the experiment and inspect the results](https://github.com/Me-AU/mesh-fit-diagnostics/tree/main/experiment). These are measurements of shape compression on synthetic geometry. They provide no estimate of genomic prediction accuracy.
+I also measured the change at the bump’s center relative to the reconstruction of the corresponding smooth surface. Ten components retained **10% of the added height** on average. These measurements describe the behavior of a compression model on a fixed synthetic test set. They provide no estimate of genomic prediction accuracy.
+
+[Reproduce the 32 paired comparisons](https://github.com/Me-AU/mesh-fit-diagnostics#a-reconstruction-experiment) · [Inspect the model, measurements and limitations](https://github.com/Me-AU/mesh-fit-diagnostics/tree/main/experiment)
 
 ### When averaging goes wrong
 
@@ -69,7 +84,9 @@ In the [controlled UV example](https://github.com/Me-AU/engineering-case-studies
 
 ## What the measurements establish
 
-A known offset tells us whether the evaluator recovers the expected distance. A reconstruction experiment asks how much information the model retains about a shape it has already seen as input. Neither result tells us how accurately the system could predict an unseen person’s appearance. The numerical examples here come from controlled software checks and the independent PCA experiment.
+A known offset checks the evaluator. A reconstruction test asks what detail survives when the model sees the target surface. In the original prediction question, the model would have to estimate a shape **without seeing that person’s surface**.
+
+To judge that claim, I would look for a comparison against the same reference face on participants held out of model development, along with the distribution of errors by region and the variation across people. The figures above cannot substitute for that comparison. This project provides no public validation for identifying an individual.
 
 ## Team and project context
 

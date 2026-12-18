@@ -1,24 +1,34 @@
 # GeMorph
 
-**3D facial modeling from genomic data · NUST SEECS research prototype · 2025**
+**Forensic research · Computational genomics and 3D computer vision · NUST SEECS**
 
-How much of the shape of a face can we infer from genomic information? Navaira Rehman, Syeda Fatima Roshan Haneef and I studied this question for our [final-year project at NUST](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic). We brought computational genomics, geometric deep learning and 3D visualization together in a research prototype.
+When a DNA profile has no match in a reference database, what could an investigator still learn about a person’s appearance? For our [final-year research project at NUST](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic), Navaira Rehman, Syeda Fatima Roshan Haneef and I studied how genomic information relates to facial shape and pigmentation. Our prototype won [Best Industrial Project at SEECS Open House 2025](https://www.linkedin.com/posts/ahsan-ullah-tanweer_were-proud-to-announce-that-gemorph-won-activity-7331298245375143937-69jc).
 
-I worked across the study, from planning experiments and preparing data to modeling shape and appearance with my teammates. I built the geometry tools we used to inspect reconstructions and the Flutter and FastAPI app for retrieving reports. Our work won [first place in the industry category at SEECS Open House 2025](https://www.gemorph.com/).
+I co-designed the experiments, built tools to locate errors on 3D surfaces and developed the Flutter and FastAPI reporting workflow. A user could leave while a request was processing, then return to the same request and retrieve the finished report.
 
-**[Read the project story](https://me-au.github.io/engineering-case-studies/story-geomorph.html)** · **[Explore the 3D error map](https://me-au.github.io/engineering-case-studies/geometry.html)** · **[Try the recreated app](https://me-au.github.io/engineering-case-studies/app.html)**
+**[Explore the research and its limits](RESEARCH.md)** · [Try the recreated app](https://me-au.github.io/engineering-case-studies/app.html) · [From university project to startup](https://me-au.github.io/engineering-case-studies/story-geomorph.html)
 
 ## My contribution
 
-**Research.** A mean error tells us little about where a surface lost detail. In an [independent experiment on generated surfaces](https://github.com/Me-AU/mesh-fit-diagnostics/tree/main/experiment), I fitted a model that reduced mean reconstruction error on held-out shapes. When I added a narrow bump to each shape, the model preserved only 10% of its height on average. The [research notes](RESEARCH.md) explain why reconstructing a known shape and predicting a face require different evidence.
+### Finding the detail a model loses
 
-**As technical co-founder**, I work across our research and investigative AI platform. I co-designed how the system retrieves case records and built the review path that lets investigators check a claim against its sources. When our reviewer added a claim of its own, I changed what it was allowed to evaluate. [Read about the failure and the fix](https://me-au.github.io/engineering-case-studies/story-investigation.html).
+A face can look convincing even when the shape is wrong. I worked on reference geometry, modeling and evaluation with the team. To inspect a reconstruction, I mapped the distance between corresponding points back onto the surface. That let us see *where* the model struggled.
+
+In a separate [experiment on synthetic surfaces](https://github.com/Me-AU/mesh-fit-diagnostics/tree/main/experiment), I added a narrow bump to each of 32 shapes. Moving from six to ten principal components lowered the mean reconstruction error on every shape. **On 17 of those surfaces the worst error grew.**
+
+[![Cross-section through one synthetic surface and an error map. The reconstruction misses the narrow peak.](https://raw.githubusercontent.com/Me-AU/mesh-fit-diagnostics/main/experiment/results.svg)](https://github.com/Me-AU/mesh-fit-diagnostics#a-reconstruction-experiment)
+
+*The ten-component model retained only 10% of the added height on average. This test measures how faithfully a model reconstructs a shape it sees. It cannot tell us how accurately genomic information predicts anyone’s appearance.*
+
+### Building GeMorph
+
+As technical co-founder of [GeMorph](https://www.gemorph.com/), I also work on investigative AI. When two reports give different causes for the same event, an investigator needs to see both accounts and the evidence behind each. I co-designed the search planner and built the review logic that keeps supported findings in an answer when its explanation fails a citation check. [Follow a fictional investigation](https://me-au.github.io/engineering-case-studies/story-investigation.html).
 
 In 2026 the Punjab Information Technology Board [selected GeMorph for its Accelerate Punjab incubation program](https://www.gemorph.com/).
 
 ## How the work fits together
 
-For the university prototype, we had to distinguish what the model could learn from what our software could display. Even a perfect reconstruction of a known surface would leave the original prediction question open.
+Our prototype brought shape and appearance into a single report. We had to ask separate questions about the geometry, the materials applied to it and the evidence for each prediction. [What we can establish publicly](RESEARCH.md#three-questions-that-need-different-evidence)
 
 ~~~mermaid
 flowchart TD
@@ -30,17 +40,11 @@ flowchart TD
     E --> F[Application and report]
 ~~~
 
-I compared corresponding points on aligned meshes and mapped the distance each point moved. That gave us a way to find a problem region even when the average error was small.
-
-[![Reference mesh, perturbed surface and local displacement](https://raw.githubusercontent.com/Me-AU/mesh-fit-diagnostics/main/assets/mesh-fit-preview.png)](RESEARCH.md)
-
-*Controlled example from [Mesh Fit Diagnostics](https://github.com/Me-AU/mesh-fit-diagnostics). I introduced a bump in a synthetic surface. The peak displacement is **0.22 units**, but the mean across 1,089 vertices is only **0.013**.*
-
-[Run a mesh comparison](https://github.com/Me-AU/mesh-fit-diagnostics#run-it) · [Research and evaluation](RESEARCH.md) · [Application walkthrough](#from-research-to-a-product-workflow)
+[Explore a synthetic error map](https://me-au.github.io/engineering-case-studies/geometry.html) · [Run a mesh comparison](https://github.com/Me-AU/mesh-fit-diagnostics#run-it) · [Application walkthrough](#from-research-to-a-product-workflow)
 
 ## From research to a product workflow
 
-What if someone closes the app before a report is ready? I used the request ID on the receipt to let the user check progress and retrieve the report later. Submitting the same material again could start a second job.
+A submission receipt tells the user the service has accepted a request. It may still be too early to download anything. I used the receipt’s request ID to check progress independently of report retrieval.
 
 [![Recreated GeMorph screens follow DEMO-104 from receipt through processing to report R-104. The fictional report highlights vertex 5.](assets/app-walkthrough.png)](assets/app-walkthrough.png)
 
