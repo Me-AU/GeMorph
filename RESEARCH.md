@@ -1,20 +1,16 @@
-# GeMorph research · Measuring what genomic information adds to a 3D face model
-
-<a name="gemorph-research-workstreams"></a>
+# GeMorph research workstreams
 
 [Project overview](README.md) · [Project story](https://me-au.github.io/engineering-case-studies/story-geomorph.html) · [NUST project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic)
 
-**Can a model predict facial shape more accurately from DNA than by using an average face for everyone?** I built our reference shape by averaging corresponding points on aligned meshes. That gave us a starting point for generation and a baseline for judging what the genomic input adds.
+**Can genomic information predict facial shape more accurately than an average face?** A model could generate a plausible face by learning what faces generally look like. To measure what it learned about one person, we would need to compare its prediction with a reference face on participants held out of model development. That comparison remains an open question here.
 
-To answer that question, we would need to compare both predictions with the same measured face for each person held out of model development. Our public results leave that comparison open.
-
-Navaira Rehman and I examined the same problem of attribution in [our review preprint on cross-modal learning](https://github.com/Me-AU/Me-AU/blob/main/CASE-STUDIES.md#selected-publications). A model reconstructing an image from brain activity may already know what a plausible scene looks like. Across 25 core studies, we looked at how researchers test which details came from the measurement.
+Navaira Rehman and I explored a related problem in [our review preprint on cross-modal learning](https://github.com/Me-AU/Me-AU/blob/main/CASE-STUDIES.md#selected-publications). If a model reconstructs an image from brain activity, for example, which details came from the recording? Across 25 core studies we examined how researchers test the contribution of the input.
 
 ## What our team studied
 
 Our [university project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) describes how our team studied a conditional autoencoder for refining a reference shape and separate classifiers for pigmentation. We needed different ways to inspect each result. A texture can change how a face looks while every vertex stays in place.
 
-I co-designed experiments and worked with my teammates on modeling and analysis. I built tools for inspecting 3D geometry and a reporting workflow that let users return after processing.
+I co-designed experiments, worked on modeling and analysis with my teammates and built tools for inspecting the results. Three decisions shaped my work.
 
 - **What can we average?** I built a reference surface from aligned meshes. Each vertex needs to represent the same location across shapes. I investigated how a change in triangle order could slip past a distance check.
 - **What should a reviewer see?** I mapped errors onto the mesh so that a small region with a poor fit would remain visible alongside a global score. I also compared two ways of assigning color to the surface.

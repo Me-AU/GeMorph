@@ -1,22 +1,18 @@
-# GeMorph · Computational genomics and generative modeling of 3D faces
+# GeMorph
 
-<a name="gemorph"></a>
+**Computational genomics and 3D vision · From a NUST research prototype to an investigative AI company**
 
-**From a NUST forensic research project to an investigative AI company**
+When DNA yields no database match, could it still offer an investigative lead? In our [NUST research project](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic), Navaira Rehman, Syeda Fatima Roshan Haneef and I studied how much genomic information can tell us about facial shape and pigmentation. Our prototype won [Best Industrial Project at SEECS Open House 2025](https://www.linkedin.com/posts/ahsan-ullah-tanweer_were-proud-to-announce-that-gemorph-won-activity-7331298245375143937-69jc).
 
-Could a DNA sample offer an investigative lead when a database search finds no match? In our [NUST research project](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic), Navaira Rehman, Syeda Fatima Roshan Haneef and I explored a conditional autoencoder for refining a 3D face shape and separate classifiers for pigmentation.
+I co-designed the experiments, mapped where 3D reconstructions lost detail and built the Flutter and FastAPI workflow that let users return for a report after processing. The project grew into [GeMorph](https://www.gemorph.com/), where I’m now the technical co-founder.
 
-I co-designed the experiments, built a reference face from aligned meshes and mapped where reconstructions lost detail. I also developed the Flutter and FastAPI reporting workflow. The public experiments leave open how accurately the model can predict a new person’s facial shape.
-
-Our prototype won [Best Industrial Project at SEECS Open House 2025](https://www.linkedin.com/posts/ahsan-ullah-tanweer_were-proud-to-announce-that-gemorph-won-activity-7331298245375143937-69jc). It grew into [GeMorph](https://www.gemorph.com/), where I’m now the technical co-founder.
-
-**[Research methods and open questions](RESEARCH.md)** · [From university project to startup](https://me-au.github.io/engineering-case-studies/story-geomorph.html) · [Step through a recreated report request](https://me-au.github.io/engineering-case-studies/app.html)
+**[Explore the research and its limits](RESEARCH.md)** · [Try the recreated app](https://me-au.github.io/engineering-case-studies/app.html) · [From university project to startup](https://me-au.github.io/engineering-case-studies/story-geomorph.html)
 
 ## My contribution
 
 ### Building GeMorph
 
-Today I work on how investigators check an AI answer against a case file. I co-designed the search planner and built the citation and review logic. When reports disagree about why an event happened, an investigator can still verify its timing and compare each account with the original passage. [Follow a fictional investigation](https://me-au.github.io/engineering-case-studies/story-investigation.html).
+I co-designed the search planner for our investigative AI and built the logic that checks each claim against the records it cites. When reports disagree about the cause of an event, an investigator can still trace its timing to the original record and compare the competing accounts. [Follow a fictional investigation](https://me-au.github.io/engineering-case-studies/story-investigation.html).
 
 In 2026 the Punjab Information Technology Board [selected GeMorph for its Accelerate Punjab incubation program](https://www.gemorph.com/).
 
