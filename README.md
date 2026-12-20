@@ -4,9 +4,11 @@
 
 When DNA yields no database match, could it still offer an investigative lead? In our [NUST research project](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic), Navaira Rehman, Syeda Fatima Roshan Haneef and I studied how much genomic information can tell us about facial shape and pigmentation. Our prototype won [Best Industrial Project at SEECS Open House 2025](https://www.linkedin.com/posts/ahsan-ullah-tanweer_were-proud-to-announce-that-gemorph-won-activity-7331298245375143937-69jc).
 
-I co-designed the experiments, mapped where 3D reconstructions lost detail and built the Flutter and FastAPI workflow that let users return for a report after processing. The project grew into [GeMorph](https://www.gemorph.com/), where I’m now the technical co-founder.
+My teammates and I designed the study, developed the models and evaluated the prototype together. I built a reference face, mapped where reconstructions lost detail and tested the Flutter and FastAPI workflow that let users return for a report. The project grew into [GeMorph](https://www.gemorph.com/), where I’m technical co-founder.
 
 **[Explore the research and its limits](RESEARCH.md)** · [Try the recreated app](https://me-au.github.io/engineering-case-studies/app.html) · [From university project to startup](https://me-au.github.io/engineering-case-studies/story-geomorph.html)
+
+The four research components are private. You can [run the public reconstruction experiment](https://github.com/Me-AU/mesh-fit-diagnostics/tree/main/experiment) on synthetic surfaces and inspect the reporting workflow here.
 
 ## My contribution
 
@@ -26,7 +28,7 @@ In a separate [experiment on synthetic surfaces](https://github.com/Me-AU/mesh-f
 
 ### Building GeMorph
 
-For a separate investigative AI product, I co-designed the search planner and built the logic that checks each claim against the records it cites. When reports disagree about the cause of an event, an investigator can still trace its timing to the original record and compare the competing accounts. [Follow a fictional investigation](https://me-au.github.io/engineering-case-studies/story-investigation.html).
+My team and I also developed GeMorph’s investigative AI platform. I co-designed the search planner and built the logic that checks each claim against the records it cites. When reports disagree about the cause of an event, an investigator can still trace its timing to the original record and compare the competing accounts. [Follow a fictional investigation](https://me-au.github.io/engineering-case-studies/story-investigation.html).
 
 In 2026 the Punjab Information Technology Board [selected GeMorph for its Accelerate Punjab incubation program](https://www.gemorph.com/).
 
