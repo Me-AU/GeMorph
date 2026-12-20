@@ -6,7 +6,11 @@ When DNA yields no database match, could it still offer an investigative lead? I
 
 Our team designed, built and evaluated the prototype together. Navaira Rehman and I co-led the computational work, from representing facial shape to comparing models and integrating the system. Syeda Fatima Roshan Haneef led the biotechnology research. I built a reference face, mapped where reconstructions lost detail and tested the Flutter and FastAPI workflow that let users return for a report. The project grew into [GeMorph](https://www.gemorph.com/), where I’m technical co-founder.
 
+A face scan gives us a surface made of connected points. Genetic variants describe a different kind of variation. Before comparing the two, we needed the same vertex to mark the same anatomical location across people. Otherwise, a change in alignment could look like a difference in shape.
+
 One decision changed how we read the results. We got lower reconstruction errors when we supplied the correct group’s starting face. For a new person, we couldn’t reliably select that group from DNA alone. [Read the findings and limitations](RESEARCH.md#what-our-team-studied) or [compare starting faces](https://me-au.github.io/engineering-case-studies/story-geomorph.html#starting-face).
+
+[Explore mesh alignment and error maps](https://me-au.github.io/engineering-case-studies/story-geomorph.html#mesh-lab) · [Trace the research design](https://me-au.github.io/engineering-case-studies/story-geomorph.html#research-map)
 
 **[Explore the research and its limits](RESEARCH.md)** · [Try the recreated app](https://me-au.github.io/engineering-case-studies/app.html) · [From university project to startup](https://me-au.github.io/engineering-case-studies/story-geomorph.html)
 

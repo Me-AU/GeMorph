@@ -6,6 +6,8 @@
 
 Navaira Rehman and I explored a related problem in [our review preprint on cross-modal learning](https://github.com/Me-AU/Me-AU/blob/main/CASE-STUDIES.md#selected-publications). If a model reconstructs an image from brain activity, for example, which details came from the recording? Across 25 core studies we examined how researchers test the contribution of the input.
 
+[Try the illustrated mesh comparison](https://me-au.github.io/engineering-case-studies/story-geomorph.html#mesh-lab) · [Follow the two research paths](https://me-au.github.io/engineering-case-studies/story-geomorph.html#research-map)
+
 ## What our team studied
 
 We used two cohorts. We studied facial geometry in one and self-reported pigmentation traits in the other. That design let us investigate each problem separately. We did not test a combined prediction of shape and pigmentation on the same people.
@@ -31,6 +33,8 @@ I built the tools we used to inspect the geometry and the application that retur
 The university record establishes the scope of our work. It does not provide a held-out individual prediction result against a reference model. The examples below make specific engineering decisions reproducible with invented geometry.
 
 ## Three questions that need different evidence
+
+A reconstruction starts with the observed surface. A prediction starts with genomic data and a reference. Identification adds another task, distinguishing one person from other candidates. An improvement on the first task alone cannot establish either of the others.
 
 | Question | What would tell us? | Evidence available here |
 |---|---|---|
