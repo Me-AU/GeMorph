@@ -14,11 +14,14 @@ We used two cohorts. We studied facial geometry in one and self-reported pigment
 
 Navaira Rehman and I co-led the computational investigation for DNA-to-Face (D2F). Syeda Fatima Roshan Haneef led the biotechnology research. We worked together from the study design through evaluation.
 
-| Question | What we compared | What we learned |
-|---|---|---|
-| Does the starting face matter? | A template for the correct group versus a single template shared by everyone | The group template gave lower error when we supplied the correct group. We couldn’t reliably choose it from DNA alone for a new person. |
-| Does the way we describe a face matter? | Principal components and learned representations of facial shape | The two approaches highlighted different candidate genetic associations. Whether the additional candidates improve prediction remains open. |
-| Which pigmentation traits were easiest to distinguish? | Separate classifiers for eye, hair and skin color | Our classifiers distinguished eye color most clearly in the pigmentation cohort. |
+**Starting face**  
+We compared one reference for everyone with a reference for each group. The group average gave a closer fit when we supplied the correct group, but we couldn’t reliably choose that group from DNA alone for someone new.
+
+**Representing facial shape**  
+We compared principal components with learned representations of 3D facial shape. They pointed to different candidate genetic associations. We still need to test whether the extra candidates improve prediction.
+
+**Pigmentation**  
+We trained separate classifiers for eye, hair and skin color. In the pigmentation cohort, the classifiers distinguished eye color most clearly.
 
 **A starting face and a baseline play different roles.** We used a common starting face to remove the need to know someone’s group. To measure what DNA adds, we would still have to compare each prediction with the unchanged average face on the same held-out participants. Our results did not establish reliable individual identification.
 
@@ -36,11 +39,14 @@ The university record establishes the scope of our work. It does not provide a h
 
 A reconstruction starts with the observed surface. A prediction starts with genomic data and a reference. Identification adds another task, distinguishing one person from other candidates. An improvement on the first task alone cannot establish either of the others.
 
-| Question | What would tell us? | Evidence available here |
-|---|---|---|
-| How much shape survives compression? | Compare the original mesh with its reconstruction in the same coordinate system. | A [paired experiment](https://github.com/Me-AU/mesh-fit-diagnostics#a-reconstruction-experiment) measures retained detail. A [known displacement](https://github.com/Me-AU/spiralnet_plus) checks the evaluator’s scale. |
-| Is an apparent change in the surface actually a change in color? | Hold the vertices still and vary how the texture maps onto them. | [Two samples of the same material](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/geometry-surface-preparation.md) land on different colors. |
-| How much does genomic information contribute? | This would require a comparison against a defined baseline on independent participants. | The [university record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) documents the project’s scope. Individual predictive accuracy remains an open question here. |
+**How much shape survives compression?**  
+Compare the original mesh with its reconstruction in the same coordinate system. A [paired experiment](https://github.com/Me-AU/mesh-fit-diagnostics#a-reconstruction-experiment) measures retained detail. A [known displacement](https://github.com/Me-AU/spiralnet_plus) checks the evaluator’s scale.
+
+**Is an apparent change in the surface actually a change in color?**  
+Hold the vertices still and vary how the texture maps onto them. [Two samples of the same material](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/geometry-surface-preparation.md) land on different colors.
+
+**How much does genomic information contribute?**  
+This would require a comparison against a defined baseline on independent participants. The [university record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) documents the project’s scope. Individual predictive accuracy remains an open question here.
 
 ### How I would test the genomic contribution
 

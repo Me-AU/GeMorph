@@ -4,7 +4,7 @@
 
 When DNA yields no database match, could it still offer an investigative lead? In our [NUST research project](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic), Navaira Rehman, Syeda Fatima Roshan Haneef and I studied how much genomic information can tell us about facial shape and pigmentation. Our prototype won [Best Industrial Project at SEECS Open House 2025](https://www.linkedin.com/posts/ahsan-ullah-tanweer_were-proud-to-announce-that-gemorph-won-activity-7331298245375143937-69jc).
 
-Our team designed, built and evaluated the prototype together. Navaira Rehman and I co-led the computational work, from representing facial shape to comparing models and integrating the system. Syeda Fatima Roshan Haneef led the biotechnology research. I built a reference face, mapped where reconstructions lost detail and tested the Flutter and FastAPI workflow that let users return for a report. The project grew into [GeMorph](https://www.gemorph.com/), where I’m technical co-founder.
+Our team designed, built and evaluated the prototype together. Navaira Rehman and I co-led the computational work, from representing facial shape to comparing models and integrating the system. Syeda Fatima Roshan Haneef led the biotechnology research. I built a reference face, mapped where reconstructions lost detail and built the Flutter and FastAPI workflow that let users return for a report. I tested the full submission and retrieval process. The project grew into [GeMorph](https://www.gemorph.com/), where I’m technical co-founder.
 
 A face scan gives us a surface made of connected points. Genetic variants describe a different kind of variation. Before comparing the two, we needed the same vertex to mark the same anatomical location across people. Otherwise, a change in alignment could look like a difference in shape.
 
@@ -12,7 +12,7 @@ One decision changed how we read the results. We got lower reconstruction errors
 
 [Explore mesh alignment and error maps](https://me-au.github.io/engineering-case-studies/story-geomorph.html#mesh-lab) · [Trace the research design](https://me-au.github.io/engineering-case-studies/story-geomorph.html#research-map)
 
-**[Explore the research and its limits](RESEARCH.md)** · [Try the recreated app](https://me-au.github.io/engineering-case-studies/app.html) · [From university project to startup](https://me-au.github.io/engineering-case-studies/story-geomorph.html)
+**[Explore the research and its limits](RESEARCH.md)** · [Try the recreated app](https://me-au.github.io/engineering-case-studies/app.html) · [From university project to startup](https://me-au.github.io/engineering-case-studies/story-geomorph.html) · [Follow a request through to its report](https://me-au.github.io/engineering-case-studies/story-geomorph.html#report)
 
 The four research components are private. You can [run the public reconstruction experiment](https://github.com/Me-AU/mesh-fit-diagnostics/tree/main/experiment) on synthetic surfaces and inspect the reporting workflow here.
 
@@ -49,7 +49,7 @@ In a separate [experiment on synthetic surfaces](https://github.com/Me-AU/mesh-f
 
 My team and I also developed GeMorph’s investigative AI platform. I co-designed the search planner and built the logic that checks each claim against the records it cites. When reports disagree about the cause of an event, an investigator can still trace its timing to the original record and compare the competing accounts. [Follow a fictional investigation](https://me-au.github.io/engineering-case-studies/story-investigation.html).
 
-In 2026 the Punjab Information Technology Board [selected GeMorph for its Accelerate Punjab incubation program](https://www.gemorph.com/).
+Our prototype won [first place in the industry category at SEECS Open House 2025](https://www.linkedin.com/posts/ahsan-ullah-tanweer_were-proud-to-announce-that-gemorph-won-activity-7331298245375143937-69jc). In 2026, the Punjab Information Technology Board [selected GeMorph for Accelerate Punjab’s top ten](https://www.gemorph.com/). [Competition results and startup programs](https://github.com/Me-AU/Me-AU/blob/main/CASE-STUDIES.md#awards-and-recognition)
 
 ## How the work fits together
 
