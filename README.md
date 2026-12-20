@@ -1,10 +1,12 @@
 # GeMorph
 
-**Computational genomics and 3D vision · Modeling facial shape and pigmentation from genomic data**
+**DNA-to-Face (D2F) · Computational genomics and 3D vision**
 
 When DNA yields no database match, could it still offer an investigative lead? In our [NUST research project](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic), Navaira Rehman, Syeda Fatima Roshan Haneef and I studied how much genomic information can tell us about facial shape and pigmentation. Our prototype won [Best Industrial Project at SEECS Open House 2025](https://www.linkedin.com/posts/ahsan-ullah-tanweer_were-proud-to-announce-that-gemorph-won-activity-7331298245375143937-69jc).
 
-My teammates and I designed the study, developed the models and evaluated the prototype together. I built a reference face, mapped where reconstructions lost detail and tested the Flutter and FastAPI workflow that let users return for a report. The project grew into [GeMorph](https://www.gemorph.com/), where I’m technical co-founder.
+Our team designed, built and evaluated the prototype together. Navaira Rehman and I co-led the computational work, from representing facial shape to comparing models and integrating the system. Syeda Fatima Roshan Haneef led the biotechnology research. I built a reference face, mapped where reconstructions lost detail and tested the Flutter and FastAPI workflow that let users return for a report. The project grew into [GeMorph](https://www.gemorph.com/), where I’m technical co-founder.
+
+One decision changed how we read the results. We got lower reconstruction errors when we supplied the correct group’s starting face. For a new person, we couldn’t reliably select that group from DNA alone. [See how the comparison changed](RESEARCH.md#what-our-team-studied) or [compare the two starting points](https://me-au.github.io/engineering-case-studies/story-geomorph.html#starting-face).
 
 **[Explore the research and its limits](RESEARCH.md)** · [Try the recreated app](https://me-au.github.io/engineering-case-studies/app.html) · [From university project to startup](https://me-au.github.io/engineering-case-studies/story-geomorph.html)
 

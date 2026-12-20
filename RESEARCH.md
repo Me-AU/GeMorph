@@ -1,4 +1,4 @@
-# GeMorph research workstreams
+# GeMorph · DNA-to-Face research and related studies
 
 [Project overview](README.md) · [Project story](https://me-au.github.io/engineering-case-studies/story-geomorph.html) · [NUST project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic)
 
@@ -8,9 +8,19 @@ Navaira Rehman and I explored a related problem in [our review preprint on cross
 
 ## What our team studied
 
+Navaira Rehman and I co-led the computational investigation for DNA-to-Face (D2F). Syeda Fatima Roshan Haneef led the biotechnology research. We worked together from the study design through evaluation.
+
+| Question | What we compared | What we learned |
+|---|---|---|
+| Does the starting face matter? | A template for the correct group versus a single template shared by everyone | The group template gave lower error when we supplied the correct group. We couldn’t reliably choose it from DNA alone for a new person. |
+| Does the way we describe a face matter? | Principal components and learned representations of facial shape | The two approaches highlighted different candidate genetic associations. Whether the additional candidates improve prediction remains open. |
+| Which pigmentation traits were easiest to distinguish? | Separate classifiers for eye, hair and skin color | Eye color showed the strongest discrimination in our study. We used a separate cohort with self-reported traits. We did not validate shape and color jointly on the same people. |
+
+**A starting face and a baseline play different roles.** We used a common starting face to remove the need to know someone’s group. To measure what DNA adds, we would still have to compare each prediction with the unchanged average face on the same held-out participants. Our results did not establish reliable individual identification.
+
 Our [university project record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) describes how our team studied a conditional autoencoder for refining a reference shape and separate classifiers for pigmentation. We needed different ways to inspect each result. A texture can change how a face looks while every vertex stays in place.
 
-My teammates and I designed the study, developed the prototype and evaluated the results together. I built the tools we used to inspect the geometry and the application that returned a report to the user. Three decisions shaped that work.
+I built the tools we used to inspect the geometry and the application that returned a report to the user. Three decisions shaped that work.
 
 - **What can we average?** I built a reference surface from aligned meshes. Each vertex needs to represent the same location across shapes. I investigated how a change in triangle order could slip past a distance check.
 - **What should a reviewer see?** I mapped errors onto the mesh so that a small region with a poor fit would remain visible alongside a global score. I also compared two ways of assigning color to the surface.
@@ -84,7 +94,11 @@ I adapted two existing implementations and wrote [CPU checks](https://github.com
 
 ## Ancestry research
 
-We considered ancestry as population-level context for the study. I worked with my teammates to integrate and maintain existing research tools. The original research teams developed the underlying methods. A population-level association cannot establish an individual’s appearance.
+In a separate study of local ancestry, I compared variants of SALAI-Net with the original architecture. The question was how accurately a model could infer ancestry along different regions of the genome. In our comparison, a variant with residual connections had lower cross-entropy loss than the original model. The result describes that experiment. It doesn’t establish performance on other populations.
+
+Navaira Rehman and I adapted data preparation tools in [our fork](https://github.com/Me-AU/SALAI-Net). The [original SALAI-Net team](https://github.com/AI-sandbox/SALAI-Net) developed the underlying method. The public fork documents our engineering changes. The comparison above comes from a separate study and cannot be reproduced from that fork alone.
+
+In D2F, we considered ancestry as population-level context. A population association cannot establish an individual’s appearance.
 
 ## Trait and pigmentation research
 
