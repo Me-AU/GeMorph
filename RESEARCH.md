@@ -8,13 +8,15 @@ Navaira Rehman and I explored a related problem in [our review preprint on cross
 
 ## What our team studied
 
+We used two cohorts. We studied facial geometry in one and self-reported pigmentation traits in the other. That design let us investigate each problem separately. We did not test a combined prediction of shape and pigmentation on the same people.
+
 Navaira Rehman and I co-led the computational investigation for DNA-to-Face (D2F). Syeda Fatima Roshan Haneef led the biotechnology research. We worked together from the study design through evaluation.
 
 | Question | What we compared | What we learned |
 |---|---|---|
 | Does the starting face matter? | A template for the correct group versus a single template shared by everyone | The group template gave lower error when we supplied the correct group. We couldn’t reliably choose it from DNA alone for a new person. |
 | Does the way we describe a face matter? | Principal components and learned representations of facial shape | The two approaches highlighted different candidate genetic associations. Whether the additional candidates improve prediction remains open. |
-| Which pigmentation traits were easiest to distinguish? | Separate classifiers for eye, hair and skin color | Eye color showed the strongest discrimination in our study. We used a separate cohort with self-reported traits. We did not validate shape and color jointly on the same people. |
+| Which pigmentation traits were easiest to distinguish? | Separate classifiers for eye, hair and skin color | Our classifiers distinguished eye color most clearly in the pigmentation cohort. |
 
 **A starting face and a baseline play different roles.** We used a common starting face to remove the need to know someone’s group. To measure what DNA adds, we would still have to compare each prediction with the unchanged average face on the same held-out participants. Our results did not establish reliable individual identification.
 
@@ -37,6 +39,8 @@ The university record establishes the scope of our work. It does not provide a h
 | How much does genomic information contribute? | This would require a comparison against a defined baseline on independent participants. | The [university record](https://vision.seecs.edu.pk/projects/gemorph-generating-3d-facial-models-genomic) documents the project’s scope. Individual predictive accuracy remains an open question here. |
 
 ### How I would test the genomic contribution
+
+The practical question is whether a prediction improves on the face we started with. [Compare the two starting points](https://me-au.github.io/engineering-case-studies/story-geomorph.html#starting-face) before interpreting the error maps.
 
 I would compare two predictions for each held-out participant. One would use the same reference shape for everyone. The other would use the genomic input. I would construct the reference and fit the model using only training participants, then compare both predictions with the same aligned target.
 
